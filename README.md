@@ -142,7 +142,8 @@ Limpa a **memória em espera** (standby list) do Windows. Ela pode crescer e cau
 - **Limpar agora:** botão para limpar na hora.
 - **Atalho global:** limpa de qualquer lugar, até dentro do jogo. O padrão é **Ctrl+Alt+P** e dá para trocar.
 - **Timer de 0,5 ms:** deixa o "relógio" do Windows mais preciso enquanto o programa está aberto.
-- **Iniciar com o Windows:** abre minimizado perto do relógio.
+- **Iniciar com o Windows:** abre minimizado perto do relógio. Vem **ligado** a partir da primeira abertura, para a limpeza automática e os avisos funcionarem. Dá para desmarcar quando quiser.
+- **Fechar no X** não encerra o programa: ele continua perto do relógio. Para sair, clique com o botão direito no ícone > **Sair**.
 - **Sempre na frente:** mantém a janela por cima das outras.
 
 > Se você usa o ISLC (Intelligent Standby List Cleaner), desinstale antes. Os dois fazem a mesma coisa.
@@ -290,7 +291,7 @@ Depende do PC e do jogo. O ganho maior costuma ser em **estabilidade**: menos tr
 <details>
 <summary><b>Preciso deixar o programa aberto?</b></summary>
 
-Os ajustes da aba **Otimizar** ficam salvos no Windows, mesmo com o programa fechado. Já a **limpeza automática da memória**, o **atalho** e o **timer de 0,5 ms** só funcionam com o programa aberto. Por isso existe a opção "Iniciar com o Windows", que deixa ele minimizado perto do relógio.
+Os ajustes da aba **Otimizar** ficam salvos no Windows, mesmo com o programa fechado. Já a **limpeza automática da memória**, o **atalho** e o **timer de 0,5 ms** só funcionam com o programa aberto. Por isso ele já vem configurado para **iniciar com o Windows**, minimizado perto do relógio, e fechar no X só esconde a janela. Se não quiser, desmarque "Iniciar com o Windows" na aba Memória.
 </details>
 
 <details>

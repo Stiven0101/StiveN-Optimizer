@@ -84,31 +84,36 @@ O programa não tem assinatura digital, que é um certificado pago. Por isso o W
 
 ## 🧭 Abas e funções
 
+A janela tem um **menu na lateral esquerda** com as cinco seções. O título e os botões principais de cada seção ficam no topo. No rodapé do menu aparecem a versão instalada e as opções de atualização.
+
 ### 🚀 Otimizar
 
-Uma lista de ajustes com caixinhas. Cada item mostra o estado atual:
+No topo, um **anel com a porcentagem** de ajustes ativos, o último **ponto de restauração** e quanto as limpezas podem **liberar**.
 
-- 🟢 **Ativo**: já está aplicado;
-- ⚪ **Não aplicado**: ainda pode ser aplicado;
-- 🔵 **~X MB**: limpezas mostram quanto espaço dá para liberar;
-- 🟠 **reiniciar**: o ajuste só vale depois de reiniciar o PC.
+Abaixo vêm os ajustes, em duas colunas (Windows e Placa de vídeo). Cada um tem o **nome**, o **(i)** com a explicação completa, uma **frase curta** e um **interruptor**:
 
-Marque o que quiser e clique em **Aplicar selecionados**. Uma barra mostra o progresso em **%**. No fim, um quadro mostra o que deu certo, o que falhou e o que precisa de reinício.
+- 🔵 **Ligado, sem texto embaixo:** já está ativo. Para desfazer, use "Reverter tudo".
+- 🔵 **Ligado, com "vai aplicar":** será aplicado ao clicar em **Aplicar**. Os recomendados já vêm ligados.
+- ⚪ **Desligado, com "recomendado":** ligue se quiser aplicar.
+- 🔵 **Limpezas:** ligado = limpar; embaixo aparece quanto espaço dá para liberar.
+- 🟠 **"· reiniciar" / "reinicie o PC":** o ajuste só vale depois de reiniciar.
+
+Clique em **Aplicar N itens**, no canto superior direito. Uma barra mostra o progresso em **%**. No fim, um quadro mostra o que deu certo, o que falhou e o que precisa de reinício.
 
 #### Windows
 
 | Ajuste | O que faz |
 |---|---|
-| **Plano de energia "Desempenho máximo"** | Ativa o plano de energia mais forte do Windows. Em notebook vem desmarcado. |
-| **Modo de Jogo + gravação da Game Bar desligada** | Dá prioridade ao jogo aberto e impede a Xbox Game Bar de gravar em segundo plano. |
+| **Plano de energia "Desempenho máximo"** | Ativa o plano de energia mais forte do Windows. Em notebook vem desligado. |
+| **Modo de Jogo + Game Bar sem gravação** | Dá prioridade ao jogo aberto e impede a Xbox Game Bar de gravar em segundo plano. |
 | **Prioridade de CPU/GPU para jogos** | Faz o Windows dar mais processador e placa de vídeo aos jogos. |
 | **Mouse sem aceleração** | O mouse anda sempre igual, o que deixa a mira consistente. Também desliga os atalhos das Teclas de Aderência e de Filtragem (Shift 5 vezes). |
 | **Transparência e animações desligadas** | Interface mais leve e rápida. |
 | **Telemetria do Windows desligada** | Para o envio de dados de uso para a Microsoft, **sem** mexer no Defender, no SmartScreen ou no Windows Update. |
 | **Limpar arquivos temporários** | Apaga arquivos temporários com mais de 1 hora e pula os que estão em uso. |
 | **Desligar apps em segundo plano** | Impede que apps da Microsoft Store fiquem rodando escondidos. |
-| **Desligar a hibernação** | Apaga o `hiberfil.sys`, que ocupa vários GB. O "Suspender" continua funcionando. Em notebook vem desmarcado. |
-| **Limpar arquivos antigos de atualização do Windows** | Remove downloads antigos do Windows Update e roda a limpeza oficial de componentes do Windows (DISM). Pode levar de 5 a 15 minutos. |
+| **Desligar a hibernação** | Apaga o `hiberfil.sys`, que ocupa vários GB. O "Suspender" continua funcionando. Em notebook vem desligado. |
+| **Limpar arquivos antigos do Windows Update** | Remove downloads antigos do Windows Update e roda a limpeza oficial de componentes do Windows (DISM). Pode levar de 5 a 15 minutos. |
 
 #### Placa de vídeo
 
@@ -138,11 +143,13 @@ Confere se cada monitor está na **taxa de atualização máxima (Hz)**. Se não
 
 Limpa a **memória em espera** (standby list) do Windows. Ela pode crescer e causar travadinhas em alguns jogos.
 
+No topo, uma **barra colorida da RAM** mostra quanto está em uso, em espera e livre, com os números grandes logo abaixo.
+
 - **Limpeza automática:** limpa sozinho quando a memória em espera passa de um limite **e** a memória livre fica abaixo de outro. Os valores recomendados para a sua quantidade de RAM aparecem no **(i)**.
-- **Limpar agora:** botão para limpar na hora.
+- **Limpar agora:** botão no canto superior direito, para limpar na hora.
 - **Atalho global:** limpa de qualquer lugar, até dentro do jogo. O padrão é **Ctrl+Alt+P** e dá para trocar.
 - **Timer de 0,5 ms:** deixa o "relógio" do Windows mais preciso enquanto o programa está aberto.
-- **Iniciar com o Windows:** abre minimizado perto do relógio. Vem **ligado** a partir da primeira abertura, para a limpeza automática e os avisos funcionarem. Dá para desmarcar quando quiser.
+- **Iniciar com o Windows:** abre minimizado perto do relógio. Vem **ligado** a partir da primeira abertura, para a limpeza automática e os avisos funcionarem. Dá para desligar quando quiser.
 - **Fechar no X** não encerra o programa: ele continua perto do relógio. Para sair, clique com o botão direito no ícone > **Sair**.
 - **Sempre na frente:** mantém a janela por cima das outras.
 
@@ -246,16 +253,16 @@ Por decisão de projeto, o StiveN Optimizer **nunca**:
 - Ao abrir e a cada 6 horas, o programa confere no GitHub se há versão nova.
 - Se houver, ele **baixa só deste repositório**, confere a impressão digital do arquivo (SHA-256) para garantir que chegou inteiro, troca o programa e reabre sozinho, com um aviso perto do relógio.
 - Suas configurações, o `backup.json` e o `log.txt` continuam.
-- A versão instalada aparece ao lado do nome, no topo da janela.
-- No canto superior direito:
-  - **Atualizar automaticamente:** desmarque se preferir que ele só avise;
+- No rodapé do menu lateral:
+  - a **versão instalada**;
+  - **Atualizar sozinho:** desligue se preferir que ele só avise;
   - **Procurar atualização:** confere na hora.
 
 ---
 
 ## 🔔 Avisos e notificações
 
-- **Bolinha vermelha nas abas:** indica que há algo importante para fazer ali:
+- **Bolinha vermelha no menu lateral:** indica que há algo importante para fazer naquela seção:
   - **Otimizar:** um ajuste importante não está aplicado;
   - **Memória:** a limpeza automática está desligada;
   - **Inicialização:** algum programa pesado abre com o Windows.
@@ -291,13 +298,13 @@ Depende do PC e do jogo. O ganho maior costuma ser em **estabilidade**: menos tr
 <details>
 <summary><b>Preciso deixar o programa aberto?</b></summary>
 
-Os ajustes da aba **Otimizar** ficam salvos no Windows, mesmo com o programa fechado. Já a **limpeza automática da memória**, o **atalho** e o **timer de 0,5 ms** só funcionam com o programa aberto. Por isso ele já vem configurado para **iniciar com o Windows**, minimizado perto do relógio, e fechar no X só esconde a janela. Se não quiser, desmarque "Iniciar com o Windows" na aba Memória.
+Os ajustes da aba **Otimizar** ficam salvos no Windows, mesmo com o programa fechado. Já a **limpeza automática da memória**, o **atalho** e o **timer de 0,5 ms** só funcionam com o programa aberto. Por isso ele já vem configurado para **iniciar com o Windows**, minimizado perto do relógio, e fechar no X só esconde a janela. Se não quiser, desligue "Iniciar com o Windows" na aba Memória.
 </details>
 
 <details>
 <summary><b>Uma atualização do Windows desfez meus ajustes. E agora?</b></summary>
 
-O programa percebe e avisa. Abra a aba Otimizar: os itens desfeitos aparecem como "Não aplicado" e o programa oferece aplicar de novo.
+O programa percebe e avisa. Abra a aba Otimizar: os itens desfeitos aparecem desligados, como "recomendado", e o programa oferece aplicar de novo.
 </details>
 
 <details>
@@ -309,7 +316,7 @@ Eles não se aplicam ao seu PC no momento. Por exemplo, "Jogos em Alto desempenh
 <details>
 <summary><b>Funciona em notebook?</b></summary>
 
-Sim. Em notebook, o "Desempenho máximo" e o "Desligar a hibernação" vêm desmarcados, porque gastam mais bateria ou tiram uma função útil. Você pode marcar se quiser.
+Sim. Em notebook, o "Desempenho máximo" e o "Desligar a hibernação" vêm desligados, porque gastam mais bateria ou tiram uma função útil. Você pode ligar se quiser.
 </details>
 
 ---
@@ -317,7 +324,7 @@ Sim. Em notebook, o "Desempenho máximo" e o "Desligar a hibernação" vêm desm
 ## 🗑️ Como remover
 
 1. Clique em **Reverter tudo**, se quiser desfazer os ajustes.
-2. Na aba **Memória**, desmarque **Iniciar com o Windows**.
+2. Na aba **Memória**, desligue **Iniciar com o Windows**.
 3. Clique com o botão direito no ícone perto do relógio e clique em **Sair**.
 4. Apague a pasta do programa.
 

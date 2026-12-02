@@ -25,6 +25,8 @@
   - [Inicialização](#-inicialização)
   - [Meu PC](#-meu-pc)
   - [Sensores](#-sensores)
+  - [Sobreposição no jogo](#-sobreposição-no-jogo)
+  - [Assistente da primeira abertura](#-assistente-da-primeira-abertura)
 - [Segurança: como desfazer tudo](#️-segurança-como-desfazer-tudo)
 - [O que o programa NÃO faz](#-o-que-o-programa-não-faz)
 - [Atualizações automáticas](#-atualizações-automáticas)
@@ -152,6 +154,7 @@ No topo, uma **barra colorida da RAM** mostra quanto está em uso, em espera e l
 - **Iniciar com o Windows:** abre minimizado perto do relógio. Vem **ligado** a partir da primeira abertura, para a limpeza automática e os avisos funcionarem. Dá para desligar quando quiser.
 - **Fechar no X** não encerra o programa: ele continua perto do relógio. Para sair, clique com o botão direito no ícone > **Sair**.
 - **Sempre na frente:** mantém a janela por cima das outras.
+- **Tema:** Windows (segue o tema claro ou escuro do Windows), Escuro ou Claro. O programa reabre sozinho para trocar.
 
 > Se você usa o ISLC (Intelligent Standby List Cleaner), desinstale antes. Os dois fazem a mesma coisa.
 
@@ -202,16 +205,42 @@ Uma tabela ao vivo, parecida com a de programas de monitoramento:
 - **Rede:** download e upload.
 - Colunas de **atual, mínimo e máximo**, com botão para zerar.
 
-#### Temperatura do processador, tensões e ventoinhas (com HWiNFO)
+#### Sensores avançados: temperatura do processador, consumo, tensões e ventoinhas
 
-O StiveN Optimizer **não instala driver**, então sozinho não lê a temperatura do processador. Para isso ele usa o **HWiNFO**, que é gratuito:
+Na aba Sensores, clique em **Ativar sensores avançados**. O programa baixa do GitHub oficial o driver **PawnIO** (assinado, o mesmo usado pelo LibreHardwareMonitor e pelo FanControl), confere a assinatura digital e instala sem janela. Depois disso aparecem na tabela:
 
-1. Na aba Sensores, clique em **Baixar o HWiNFO**. Abre o site oficial.
-2. Instale e abra o HWiNFO (pode marcar "Sensors-only").
-3. Na janela de sensores, clique na engrenagem (**Settings**), marque **Shared Memory Support** e clique em **OK**.
-4. Volte à aba Sensores: os dados do HWiNFO aparecem em poucos segundos.
+- a **temperatura do processador** (geral e por núcleo);
+- o **consumo** (W) e os **clocks reais**;
+- **tensões** e **ventoinhas** da placa-mãe (quando a placa informa).
 
-> Na versão gratuita do HWiNFO essa opção desliga sozinha depois de 12 horas. É só marcar de novo.
+Para tirar, use o mesmo botão: **Remover sensores avançados**. Ele desinstala o PawnIO, se foi o StiveN que instalou. As leituras são feitas pela biblioteca de código aberto [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0), embutida no programa. Os créditos ficam no link **Licenças**.
+
+> ⚠️ **Jogos com anti-cheat:** o anti-cheat do **FACEIT** não abre com o PawnIO instalado. Por segurança, se você joga com anti-cheat (FACEIT, Valorant/Vanguard, Easy Anti-Cheat, BattlEye), clique em **Remover sensores avançados** antes de jogar, para evitar bloqueio ou risco de banimento. Depois é só ativar de novo.
+
+---
+
+### 🎮 Sobreposição no jogo
+
+Mostra FPS, temperaturas e uso do PC num canto da tela, por cima do jogo, do jeito que você quiser:
+
+| Modo | O que aparece |
+|---|---|
+| **Desligado** | Nada (é o padrão) |
+| **Básico** | Só o FPS, pequeno e discreto |
+| **Avançado** | FPS e 1% low, uso, temperatura e memória da placa de vídeo, uso e temperatura do processador, RAM em uso e em espera |
+| **Personalizado** | Você liga item por item: FPS, 1% low, tempo de quadro, placa de vídeo, processador, RAM, memória em espera e hora, em linha única ou em lista |
+
+- **Atalho** (padrão Ctrl+Alt+O, dá para trocar): muda o modo até dentro do jogo.
+- **Aparência:** canto da tela, tamanho, fundo (de sem fundo a escuro) e cores de alerta, que ficam laranja ou vermelho quando o FPS cai ou a temperatura sobe. A aba tem uma **prévia ao vivo**.
+- A **temperatura do processador** aparece quando os sensores avançados estão ligados e some sozinha quando eles são desligados.
+- **Seguro com anti-cheat:** a sobreposição é uma janela transparente por cima do jogo, e o FPS vem dos eventos do próprio Windows (como o PresentMon). Ela **não entra no jogo**.
+- Funciona com o jogo em **tela cheia sem borda** ou em **janela**. Em tela cheia exclusiva, o próprio jogo cobre a tela. O FPS funciona em jogos **DirectX 9 a 12**.
+
+---
+
+### 🧭 Assistente da primeira abertura
+
+Na primeira vez que você abre o programa, um assistente analisa o PC (ajustes pendentes, programas pesados na inicialização, memória, Resizable BAR, discos…) e oferece aplicar o recomendado com um clique. Nada acontece sem você confirmar. Dá para **pular o assistente** a qualquer momento e abrir de novo pelo ícone perto do relógio, em **Assistente de otimização**.
 
 ---
 
@@ -243,7 +272,7 @@ Por decisão de projeto, o StiveN Optimizer **nunca**:
 - ❌ altera as configurações do driver da NVIDIA ou da AMD (só mostra os valores recomendados);
 - ❌ faz overclock;
 - ❌ promete "turbo de internet" ou "VPN de ping";
-- ❌ instala drivers, serviços ou programas extras;
+- ❌ instala drivers, serviços ou programas por conta própria (o único driver, o PawnIO dos sensores avançados, só é instalado se você ativar, e sai no mesmo botão);
 - ❌ mostra anúncios ou coleta dados.
 
 ---

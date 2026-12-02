@@ -25,6 +25,7 @@
   - [Inicialização](#-inicialização)
   - [Meu PC](#-meu-pc)
   - [Sensores](#-sensores)
+  - [Armazenamento](#-armazenamento)
   - [Sobreposição no jogo](#-sobreposição-no-jogo)
   - [Assistente da primeira abertura](#-assistente-da-primeira-abertura)
 - [Segurança: como desfazer tudo](#️-segurança-como-desfazer-tudo)
@@ -189,7 +190,7 @@ Lista **tudo o que abre sozinho com o Windows**: programas, a pasta Inicializar,
   - monitores na taxa máxima;
   - saúde dos discos (aviso de falha);
   - espaço livre no disco do Windows.
-- **Discos:** modelo, tipo, tamanho e saúde (SMART).
+- **Discos:** uma tabela com cada disco: tipo, tamanho, **status** (Online/Offline), **saúde** (inclusive "FALHA prevista" pelo SMART), **vida restante** do SSD, **reposição disponível** (SSD NVMe) e **temperatura**. São as mesmas informações de Configurações > Armazenamento > Discos e volumes do Windows.
 - **Placa de vídeo ao vivo** (NVIDIA): temperatura, uso, clock, memória e consumo.
 
 ---
@@ -216,6 +217,19 @@ Na aba Sensores, clique em **Ativar sensores avançados**. O programa baixa do G
 Para tirar, use o mesmo botão: **Remover sensores avançados**. Ele desinstala o PawnIO, se foi o StiveN que instalou. As leituras são feitas pela biblioteca de código aberto [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0), embutida no programa. Os créditos ficam no link **Licenças**.
 
 > ⚠️ **Jogos com anti-cheat:** o anti-cheat do **FACEIT** não abre com o PawnIO instalado. Por segurança, se você joga com anti-cheat (FACEIT, Valorant/Vanguard, Easy Anti-Cheat, BattlEye), clique em **Remover sensores avançados** antes de jogar, para evitar bloqueio ou risco de banimento. Depois é só ativar de novo.
+
+---
+
+### 💾 Armazenamento
+
+Mostra **em segundos** o que ocupa espaço no disco:
+
+- **Leitura rápida:** lê direto a tabela de arquivos do NTFS (MFT). Um disco com meio milhão de arquivos é lido em poucos segundos. Em discos que não são NTFS, usa a leitura normal.
+- **Pastas:** árvore ordenada da maior para a menor, com barra de porcentagem, tamanho e número de arquivos.
+- **Maiores arquivos:** os 1.000 maiores do disco.
+- **Tipos de arquivo:** quanto cada extensão ocupa, em tamanho, porcentagem e quantidade.
+- **Mapa do disco:** blocos coloridos, em que cada bloco é um arquivo, do tamanho do espaço que ocupa. Passe o mouse para ver o caminho; clique para achar na árvore.
+- **Botão direito:** abrir no Explorer, copiar o caminho ou **enviar para a Lixeira**. Sempre pede confirmação, dá para recuperar pela Lixeira, e as pastas do Windows ficam protegidas.
 
 ---
 
